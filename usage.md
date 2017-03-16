@@ -40,18 +40,13 @@ http://dangdangdotcom.github.io/elastic-job/post/user_guide/
     <!--配置作业注册中心 -->
     <reg:zookeeper id="taskRegCenter" serverLists="${zk.hosts}" namespace="${app_name}-job" baseSleepTimeMilliseconds="1000" maxSleepTimeMilliseconds="3000" maxRetries="3" />
     <!-- 配置作业-->
-    <!-- 每天的1点30分执行, 删除已经过期的用户优惠券 -->
-    <job:bean id="deleteExpiredUserCouponTask" class="com.qccr.marketcenter.biz.quartz.DeleteExpiredUserCouponTask" overwrite="true" misfire="false" regCenter="taskRegCenter" cron="0 30 1 * * ?" shardingTotalCount="1"/>
+    <!-- 每天的1点30分执行 -->
+    <job:bean id="deleteExpiredUserCouponTask" class="Task" overwrite="true" misfire="false" regCenter="taskRegCenter" cron="0 30 1 * * ?" shardingTotalCount="1"/>
 </beans>
 ```
 ### task类实现：
 ```java
-/**
- * 删除用户过期的优惠券数据
- *
- * @author xuhaifeng@qccr.com
- * @since Revision:1.0.0, Date: 2016年1月25日 下午4:57:48 
- */
+
 @Service
 public class DeleteExpiredUserCouponTask extends AbstractSimpleElasticJob {
 
